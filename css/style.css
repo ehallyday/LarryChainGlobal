@@ -304,7 +304,44 @@ a:hover { color: var(--accent-hover); }
   .sheet div { border-top: 0; }
 }
 
-/* 10. Build placeholders. Remove each .slot as its section is built. */
+/* 10. Overview, location and facilities */
+.lead { font-size: 1.1875rem; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+.actions .btn { flex: 1 1 100%; }
+
+/* Marks information the agent has not supplied or confirmed yet. */
+.tag {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 1px dashed var(--placeholder);
+  border-radius: var(--radius);
+  color: var(--placeholder);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.rows { margin: var(--space-4) 0 0; border-top: 2px dashed var(--line); }
+.rows div { padding-block: var(--space-2); border-bottom: 2px dashed var(--line); }
+.rows dt { font-weight: 600; }
+.rows dd { margin: 0.25rem 0 0; }
+
+@media (min-width: 600px) {
+  .actions .btn { flex: 0 0 auto; }
+}
+
+@media (min-width: 800px) {
+  .rows div { display: grid; grid-template-columns: 18rem 1fr; gap: var(--space-3); }
+  .rows dd { margin: 0; }
+  #property .wrap, #location .wrap, #facilities .wrap { display: grid; grid-template-columns: 17rem 1fr; column-gap: var(--space-5); align-items: start; }
+  #property h2, #location h2, #facilities h2 { grid-column: 1; grid-row: 1 / span 4; }
+  #property .wrap > :not(h2), #location .wrap > :not(h2), #facilities .wrap > :not(h2) { grid-column: 2; }
+  #location .actions { margin-top: 0; }
+  #facilities .rows { margin-top: 0; }
+  #location .rows div, #facilities .rows div { grid-template-columns: 14rem 1fr; }
+}
+
+/* 11. Build placeholders. Remove each .slot as its section is built. */
 .slot {
   max-width: none;
   margin: 0;
