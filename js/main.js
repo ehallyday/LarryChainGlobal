@@ -66,7 +66,11 @@ document.addEventListener('click', function (event) {
 
 /* Photo lightbox. If the library does not load, each photo still opens as a normal link. */
 if (window.GLightbox) {
-  window.GLightbox({ selector: '.glightbox', loop: true });
+  var options = { selector: '.glightbox', loop: true };
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    options.openEffect = options.closeEffect = options.slideEffect = 'none';
+  }
+  window.GLightbox(options);
 }
 
 /* Inspection form: check the fields, then open WhatsApp with the request filled in. */
@@ -135,4 +139,19 @@ if (window.GLightbox) {
   new IntersectionObserver(function (entries) {
     bar.classList.toggle('is-hidden', entries[0].isIntersecting);
   }).observe(hero);
+})();
+
+/* Load each video's poster picture only when it is close to the screen. */
+(function () {
+  var videos = document.querySelectorAll('video[data-poster]');
+  function load(video) { video.poster = video.getAttribute('data-poster'); }
+  if (!('IntersectionObserver' in window)) return videos.forEach(load);
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      load(entry.target);
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '300px 300px' });
+  videos.forEach(function (video) { observer.observe(video); });
 })();

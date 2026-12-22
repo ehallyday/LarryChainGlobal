@@ -176,6 +176,12 @@ a:hover { color: var(--accent-hover); }
 .logo small { display: block; font-size: 0.65rem; letter-spacing: 0.42em; }
 .beacon { flex: none; width: 10px; height: 10px; margin-top: 0.2rem; background: var(--accent); }
 
+@media (max-width: 359px) {
+  .logo { font-size: 0.9rem; }
+  .logo small { font-size: 0.6rem; }
+  .header-bar { column-gap: var(--space-1); }
+}
+
 .menu-toggle {
   display: none;
   min-width: 72px;
@@ -244,7 +250,7 @@ a:hover { color: var(--accent-hover); }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, rgb(14 38 27 / 0.94) 0%, rgb(14 38 27 / 0.74) 55%, rgb(14 38 27 / 0.3) 78%, rgb(14 38 27 / 0) 100%);
+  background: linear-gradient(to top, rgb(14 38 27 / 0.94) 0%, rgb(14 38 27 / 0.8) 55%, rgb(14 38 27 / 0.62) 76%, rgb(14 38 27 / 0) 100%);
 }
 
 /* Wide screens: darken behind the text on the left and leave the land visible on the right. */
@@ -538,6 +544,7 @@ a:hover { color: var(--accent-hover); }
 .float.is-hidden { display: none; }
 
 @media (max-width: 799px) {
+  html { scroll-padding-bottom: 80px; }
   body { padding-bottom: 76px; }
   body:has(.form :focus) .float { display: none; }
 }
@@ -550,5 +557,5 @@ a:hover { color: var(--accent-hover); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
