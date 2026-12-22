@@ -12,3 +12,7 @@ Originals are in ref/from-agent/ (not committed to Git), as named by WhatsApp:
 (Matched by length and shape.)
 
 hero-1.webp: still from VID-20261219-WA0012 at 0:01. Real footage, 1024x576.
+gallery-1.webp: WA0012 at 0:37. gallery-2.webp: WA0010 at 0:20. gallery-3.webp: WA0009 at 0:23.
+gallery-4.webp: WA0011 at 1:40. gallery-5.webp: WA0008 at 0:10. gallery-6.webp: WA0012 at 1:22.
+video/poster-*.webp: WA0008 0:07, WA0009 0:01, WA0010 0:30, WA0011 1:30, WA0012 0:08.
+video/*.mp4: compressed from the originals, full length, sound kept, metadata removed.

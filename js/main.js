@@ -33,3 +33,38 @@ document.addEventListener('click', function (event) {
     }
   });
 })();
+
+/* Gallery videos: tap to play, one at a time. Without JavaScript the normal controls stay. */
+(function () {
+  var boxes = document.querySelectorAll('.video-box');
+
+  boxes.forEach(function (box) {
+    var video = box.querySelector('video');
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'play';
+    button.setAttribute('aria-label', 'Play video: ' + video.getAttribute('aria-label'));
+    video.controls = false;
+    box.appendChild(button);
+
+    button.addEventListener('click', function () {
+      video.play();
+      video.focus();
+    });
+
+    video.addEventListener('play', function () {
+      video.controls = true;
+      button.hidden = true;
+      button.style.display = 'none';
+      box.classList.add('is-playing');
+      boxes.forEach(function (other) {
+        if (other !== box) other.querySelector('video').pause();
+      });
+    });
+  });
+})();
+
+/* Photo lightbox. If the library does not load, each photo still opens as a normal link. */
+if (window.GLightbox) {
+  window.GLightbox({ selector: '.glightbox', loop: true });
+}

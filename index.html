@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -116,7 +117,60 @@
     <section id="gallery" class="section" aria-labelledby="gallery-title">
       <div class="wrap">
         <h2 id="gallery-title">See the property</h2>
-        <p class="slot">6. Gallery: videos and still frames (phase 4)</p>
+        <!-- Videos and stills: the agent's own footage of the land, 19 December 2026. -->
+        <ul class="videos" tabindex="0" aria-label="Videos of the land, swipe sideways for more">
+          <li class="video-card">
+            <div class="video-box">
+              <video controls playsinline preload="none" poster="video/poster-land-walk-1.webp" aria-label="Walk through the land">
+                <source src="video/land-walk-1.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p>Walk through the land</p>
+          </li>
+          <li class="video-card">
+            <div class="video-box">
+              <video controls playsinline preload="none" poster="video/poster-land-walk-2.webp" aria-label="Walking the site">
+                <source src="video/land-walk-2.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p>Walking the site</p>
+          </li>
+          <li class="video-card">
+            <div class="video-box">
+              <video controls playsinline preload="none" poster="video/poster-land-walk-3.webp" aria-label="Cleared section">
+                <source src="video/land-walk-3.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p>Cleared section</p>
+          </li>
+          <li class="video-card">
+            <div class="video-box">
+              <video controls playsinline preload="none" poster="video/poster-road-to-land.webp" aria-label="The road to the land">
+                <source src="video/road-to-land.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p>The road to the land</p>
+          </li>
+          <li class="video-card">
+            <div class="video-box">
+              <video controls playsinline preload="none" poster="video/poster-land-view.webp" aria-label="Wide view of the land">
+                <source src="video/land-view.mp4" type="video/mp4">
+              </video>
+            </div>
+            <p>Wide view of the land</p>
+          </li>
+        </ul>
+        <ul class="photos">
+          <li><a class="glightbox" href="img/gallery-1.webp" data-gallery="land"><img src="img/gallery-1.webp" width="1024" height="576" loading="lazy" alt="Red-earth open ground beside a block wall, with electricity poles and green land behind"></a></li>
+          <li><a class="glightbox" href="img/gallery-2.webp" data-gallery="land"><img src="img/gallery-2.webp" width="576" height="1024" loading="lazy" alt="Part-cleared land with a concrete block on the ground and thick bush behind"></a></li>
+          <li><a class="glightbox" href="img/gallery-3.webp" data-gallery="land"><img src="img/gallery-3.webp" width="1024" height="576" loading="lazy" alt="Land covered in bush and young trees, with people walking through it"></a></li>
+          <li><a class="glightbox" href="img/gallery-4.webp" data-gallery="land"><img src="img/gallery-4.webp" width="576" height="1024" loading="lazy" alt="Untarred red-earth road to the land, seen from a motorbike"></a></li>
+          <li><a class="glightbox" href="img/gallery-5.webp" data-gallery="land"><img src="img/gallery-5.webp" width="1024" height="576" loading="lazy" alt="People clearing a path through tall grass on the land"></a></li>
+          <li><a class="glightbox" href="img/gallery-6.webp" data-gallery="land"><img src="img/gallery-6.webp" width="1024" height="576" loading="lazy" alt="Tall green grass with trees behind and a red-roofed house to one side"></a></li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="#book" data-track="book_inspection">Book Inspection</a>
+        </div>
       </div>
     </section>
 
@@ -159,6 +213,8 @@
     </div>
   </footer>
 
+  <!-- GLightbox (MIT) for the photo lightbox -->
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
