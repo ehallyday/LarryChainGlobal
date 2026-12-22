@@ -415,7 +415,52 @@ a:hover { color: var(--accent-hover); }
   .video-card { flex-basis: 260px; }
 }
 
-/* 12. Build placeholders. Remove each .slot as its section is built. */
+/* 12. Units and prices: styled like plot tags */
+.price-date { color: var(--muted); }
+.plots { display: grid; gap: var(--space-3); }
+
+.plot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  border: 2px dashed var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.plot::after { content: ""; position: absolute; top: var(--space-2); right: var(--space-2); width: 14px; height: 14px; background: var(--accent); }
+.plot h3 { margin-bottom: var(--space-1); padding-right: var(--space-4); }
+.plot-price { margin-bottom: var(--space-2); font: 800 2.25rem/1.1 var(--font-head); }
+.plot dl { flex: 1; margin: 0 0 var(--space-3); }
+.plot dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem var(--space-2); padding-block: var(--space-1); border-top: 1px dashed var(--line); }
+.plot dt { color: var(--muted); }
+.plot dd { margin: 0; font-weight: 600; }
+
+/* 13. Trust and reviews */
+.kicker { margin-bottom: var(--space-1); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.section--green .tag { border-color: var(--green-ink); color: var(--green-ink); }
+.section--green .rows, .section--green .rows div { border-color: rgb(242 239 230 / 0.35); }
+
+.docs, .reviews { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.docs li { display: flex; align-items: center; gap: var(--space-2); font-weight: 600; }
+.docs li::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--green-ink); }
+
+.reviews-title { margin-top: var(--space-5); }
+.reviews li { padding: var(--space-3); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.reviews blockquote { margin: 0; }
+.reviews .tag { border-color: var(--placeholder); color: var(--placeholder); }
+
+@media (min-width: 700px) {
+  .plots { grid-template-columns: repeat(2, 1fr); }
+  .docs { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .reviews { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* 14. Build placeholders. Remove each .slot as its section is built. */
 .slot {
   max-width: none;
   margin: 0;
