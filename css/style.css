@@ -81,6 +81,8 @@ a:hover { color: var(--accent-hover); }
 .section--green a { color: var(--green-ink); }
 .section--green :focus-visible { outline-color: var(--green-ink); }
 
+.site-footer { padding-block: var(--space-4); }
+
 /* Dashed boundary line with a survey beacon in the middle */
 .boundary {
   position: relative;
