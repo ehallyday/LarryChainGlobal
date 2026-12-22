@@ -242,8 +242,73 @@
 
     <section id="book" class="section" aria-labelledby="book-title">
       <div class="wrap">
+        <p class="kicker">Book an inspection</p>
         <h2 id="book-title">Come and see the land</h2>
-        <p class="slot">9. Inspection form and Find the land (phase 6)</p>
+        <p>Send your request and we'll confirm your inspection on WhatsApp. Prefer to talk? Call or WhatsApp us on 0813 660 3589.</p>
+        <div class="book-grid">
+          <div>
+            <form id="inspection-form" class="form">
+              <div class="field">
+                <label for="f-name">Full name *</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+                <p class="error" id="e-name" hidden>Enter your full name.</p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone / WhatsApp number *</label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-phone">
+                <p class="error" id="e-phone" hidden>Enter a Nigerian number, for example 0803 123 4567 or +234 803 123 4567.</p>
+              </div>
+              <div class="field">
+                <label for="f-date">Preferred inspection date *</label>
+                <select id="f-date" name="date" required aria-describedby="e-date">
+                  <option value="">Choose one</option>
+                  <option>This weekend</option>
+                  <option>Next week</option>
+                  <option>Not sure</option>
+                </select>
+                <p class="error" id="e-date" hidden>Choose when you would like to visit.</p>
+              </div>
+              <div class="field">
+                <label for="f-unit">Unit type interested in (optional)</label>
+                <select id="f-unit" name="unit">
+                  <option value="">Choose one</option>
+                  <option>Whole 2 acres</option>
+                  <option>Single plot</option>
+                  <option>Not sure</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-budget">Budget range (optional)</label>
+                <input id="f-budget" name="budget" type="text">
+              </div>
+              <button class="btn" type="submit">Book inspection on WhatsApp</button>
+              <p class="small">We only use your details to arrange your inspection.<br>Your request opens in WhatsApp so you can send it straight to us.</p>
+              <noscript><p><a href="https://wa.me/2348136603589?text=Hello%20Larry%20Chain%20Global%20Properties%2C%20I%20saw%20the%20land%20at%20Arugudu%20Olayemi%20Estate%20online%20and%20I%20would%20like%20to%20book%20an%20inspection.">Chat on WhatsApp</a></p></noscript>
+            </form>
+            <div id="form-success" class="form" role="status" tabindex="-1" hidden>
+              <p>Thanks <span data-name></span>. We will call you within [time].</p>
+              <p><span class="tag">Sample, confirm with agent</span></p>
+              <p>Tap below to continue on WhatsApp.</p>
+              <a class="btn" data-continue href="https://wa.me/2348136603589?text=Hello%20Larry%20Chain%20Global%20Properties%2C%20I%20saw%20the%20land%20at%20Arugudu%20Olayemi%20Estate%20online%20and%20I%20would%20like%20to%20book%20an%20inspection." target="_blank" rel="noopener" data-track="whatsapp_click">Continue on WhatsApp</a>
+            </div>
+          </div>
+          <div>
+            <h3>Inspection details</h3>
+            <dl class="rows rows--stack">
+              <div><dt>Days and times</dt><dd><span class="tag">Sample, confirm with agent</span></dd></div>
+              <div><dt>Meeting point</dt><dd><span class="tag">Sample, confirm with agent</span></dd></div>
+              <div><dt>Free inspection transport</dt><dd><span class="tag">Sample, confirm with agent</span></dd></div>
+            </dl>
+            <h3 class="find-title">Find the land</h3>
+            <p>Arugudu Olayemi Estate, Sango Ogba Ayo Ijoko, Ifo, Ogun State</p>
+            <!-- TODO: add a Google Map embed once the agent sends a pin. -->
+            <div class="actions">
+              <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=Arugudu+Olayemi+Estate+Ifo+Ogun+State" target="_blank" rel="noopener" data-track="get_directions">Get Directions</a>
+              <a class="btn btn--outline" href="tel:+2348136603589" data-track="phone_tap">Call 0813 660 3589</a>
+              <a class="btn btn--outline" href="https://wa.me/2348136603589?text=Hello%20Larry%20Chain%20Global%20Properties%2C%20I%20saw%20the%20land%20at%20Arugudu%20Olayemi%20Estate%20online%20and%20I%20would%20like%20to%20book%20an%20inspection." target="_blank" rel="noopener" data-track="whatsapp_click">Chat on WhatsApp</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -252,16 +317,54 @@
     <section id="faq" class="section" aria-labelledby="faq-title">
       <div class="wrap">
         <h2 id="faq-title">Quick answers</h2>
-        <p class="slot">10. FAQ (phase 6)</p>
+        <div class="faq">
+          <details>
+            <summary>Can I buy just one plot?</summary>
+            <p>Yes. Each plot is 50 by 100 and costs ₦4,000,000. You can also buy all 12 plots (2 acres) for ₦36,000,000.</p>
+          </details>
+          <details>
+            <summary>What documents will I get?</summary>
+            <p>The land comes with a survey plan, layout plan, family receipts and deed of agreement. <span class="tag">Sample, confirm with agent</span> Confirm which papers a buyer of one plot receives.</p>
+          </details>
+          <details>
+            <summary>Can I pay in instalments?</summary>
+            <p><span class="tag">Sample, confirm with agent</span> Confirm the payment plan with the agent.</p>
+          </details>
+          <details>
+            <summary>Can I inspect before paying?</summary>
+            <p><span class="tag">Sample, confirm with agent</span> Confirm with the agent. Inspection details are in the section above.</p>
+          </details>
+          <details>
+            <summary>What is the deposit?</summary>
+            <p><span class="tag">Sample, confirm with agent</span> Confirm the reservation deposit with the agent.</p>
+          </details>
+          <details>
+            <summary>What if I am abroad?</summary>
+            <p><span class="tag">Sample, confirm with agent</span> Confirm how buyers abroad can inspect, pay and receive documents.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer section--green">
     <div class="wrap">
-      <p class="slot">11. Footer and floating WhatsApp and Call buttons (phase 6)</p>
+      <p>Larry Chain Global Properties: land for sale at Arugudu Olayemi Estate, Ifo, Ogun State.</p>
+      <p class="footer-links">
+        <a href="tel:+2348136603589" data-track="phone_tap">Call 0813 660 3589</a>
+        <a href="https://wa.me/2348136603589?text=Hello%20Larry%20Chain%20Global%20Properties%2C%20I%20saw%20the%20land%20at%20Arugudu%20Olayemi%20Estate%20online%20and%20I%20would%20like%20to%20book%20an%20inspection." target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp 0813 660 3589</a>
+      </p>
+      <p>Hours: <span class="tag">Sample, confirm with agent</span></p>
+      <p>Instagram: <span class="tag">Sample, confirm with agent</span></p>
+      <p class="small">We only use your details to arrange your inspection.</p>
+      <p class="small">© 2026 Larry Chain Global Properties. All rights reserved.</p>
     </div>
   </footer>
+
+  <div class="float">
+    <a class="btn float-call" href="tel:+2348136603589" data-track="phone_tap">Call</a>
+    <a class="btn float-wa" href="https://wa.me/2348136603589?text=Hello%20Larry%20Chain%20Global%20Properties%2C%20I%20saw%20the%20land%20at%20Arugudu%20Olayemi%20Estate%20online%20and%20I%20would%20like%20to%20book%20an%20inspection." target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp</a>
+  </div>
 
   <!-- GLightbox (MIT) for the photo lightbox -->
   <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js" defer></script>

@@ -68,3 +68,71 @@ document.addEventListener('click', function (event) {
 if (window.GLightbox) {
   window.GLightbox({ selector: '.glightbox', loop: true });
 }
+
+/* Inspection form: check the fields, then open WhatsApp with the request filled in. */
+(function () {
+  var form = document.getElementById('inspection-form');
+  if (!form) return;
+  var success = document.getElementById('form-success');
+  form.noValidate = true;
+
+  /* Nigerian mobile: 070, 080, 081, 090, 091, or the same after +234. */
+  function validPhone(value) {
+    return /^(?:\+?234|0)(?:70|80|81|90|91)\d{8}$/.test(value.replace(/[\s().-]/g, ''));
+  }
+
+  function check(field) {
+    var value = field.value.trim();
+    var ok = field.name === 'phone' ? validPhone(value) : value !== '';
+    field.setAttribute('aria-invalid', String(!ok));
+    document.getElementById(field.getAttribute('aria-describedby')).hidden = ok;
+    return ok;
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var bad = Array.prototype.filter.call(form.querySelectorAll('[required]'), function (field) {
+      return !check(field);
+    });
+    if (bad.length) {
+      bad[0].focus();
+      return;
+    }
+
+    var data = new FormData(form);
+    var lines = ['Hello Larry Chain Global Properties, I would like to book an inspection.'];
+    [['name', 'Name'], ['phone', 'Phone'], ['date', 'Preferred date'], ['unit', 'Unit type'], ['budget', 'Budget']]
+      .forEach(function (pair) {
+        var value = String(data.get(pair[0]) || '').trim();
+        if (value) lines.push(pair[1] + ': ' + value);
+      });
+    var url = 'https://wa.me/2348136603589?text=' + encodeURIComponent(lines.join('\n'));
+
+    var lead = { event: 'lead' };
+    new URLSearchParams(window.location.search).forEach(function (value, key) {
+      if (key.indexOf('utm_') === 0) lead[key] = value;
+    });
+    window.dataLayer.push(lead);
+
+    window.open(url, '_blank', 'noopener');
+    success.querySelector('[data-name]').textContent = String(data.get('name')).trim();
+    success.querySelector('[data-continue]').href = url;
+    form.hidden = true;
+    success.hidden = false;
+    success.focus();
+  });
+
+  form.addEventListener('input', function (event) {
+    if (event.target.getAttribute('aria-invalid') === 'true') check(event.target);
+  });
+})();
+
+/* Floating buttons stay out of the way while the top section is on screen. */
+(function () {
+  var bar = document.querySelector('.float');
+  var hero = document.getElementById('home');
+  if (!bar || !hero || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    bar.classList.toggle('is-hidden', entries[0].isIntersecting);
+  }).observe(hero);
+})();

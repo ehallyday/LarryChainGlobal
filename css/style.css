@@ -460,16 +460,92 @@ a:hover { color: var(--accent-hover); }
   .reviews { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* 14. Build placeholders. Remove each .slot as its section is built. */
-.slot {
-  max-width: none;
-  margin: 0;
-  padding: var(--space-4) var(--space-2);
-  border: 2px dashed var(--line);
+/* 14. Inspection form */
+.book-grid { display: grid; gap: var(--space-5); margin-top: var(--space-3); }
+
+.form {
+  padding: var(--space-3);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  color: var(--placeholder);
-  text-align: center;
+}
+
+.field { margin-bottom: var(--space-2); }
+.field label { display: block; margin-bottom: 0.25rem; font-weight: 600; }
+
+.field input, .field select {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-1) 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field [aria-invalid="true"] { border: 2px solid #A3231B; }
+.error { margin: 0.25rem 0 0; color: #A3231B; font-size: 0.9375rem; }
+.form .btn { width: 100%; }
+.small { margin: var(--space-2) 0 0; font-size: 0.9375rem; }
+.rows--stack { margin-top: var(--space-2); }
+.find-title { margin-top: var(--space-4); }
+#book [hidden] { display: none; }
+
+@media (min-width: 800px) {
+  .rows--stack div { display: block; }
+  .book-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+/* 15. FAQ */
+.faq { max-width: 48rem; border-top: 2px dashed var(--line); }
+.faq details { border-bottom: 2px dashed var(--line); }
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 56px;
+  padding-block: var(--space-1);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; color: var(--accent); font: 800 1.5rem/1 var(--font-head); }
+.faq details[open] summary::after { content: "\2212"; }
+
+/* 16. Footer and floating buttons */
+.footer-links { display: flex; flex-wrap: wrap; column-gap: var(--space-4); }
+.footer-links a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+.site-footer .tag { border-color: var(--green-ink); color: var(--green-ink); }
+
+.float {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2) calc(var(--space-1) + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.float .btn { flex: 1; }
+.float-call { background: var(--green); border-color: var(--green); }
+.float.is-hidden { display: none; }
+
+@media (max-width: 799px) {
+  body { padding-bottom: 76px; }
+  body:has(.form :focus) .float { display: none; }
+}
+
+@media (min-width: 800px) {
+  .float { inset: auto var(--space-3) var(--space-3) auto; padding: 0; background: none; border: 0; }
+  .float .btn { box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); }
+  .float-call { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
