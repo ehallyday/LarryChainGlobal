@@ -11,24 +11,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
-    <p class="slot">Header: logo, menu and Book Inspection button (phase 2)</p>
+    <div class="wrap header-bar">
+      <a class="logo" href="#home">
+        <span class="beacon" aria-hidden="true"></span>
+        <span class="logo-text">Larry Chain Global <small>Properties</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#property">Property</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#units">Units &amp; Prices</a></li>
+          <li><a href="#trust">Why Trust Us</a></li>
+        </ul>
+        <a class="btn" href="#book" data-track="book_inspection">Book Inspection</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
-    <section id="home" class="section" aria-label="Top section">
-      <div class="wrap">
-        <p class="slot">1. Top section: headline, image, two buttons (phase 2)</p>
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <!-- Still from the agent's video VID-20261219-WA0012 (real footage of the land). -->
+      <img class="hero-img" src="img/hero-1.webp" width="1024" height="576" fetchpriority="high"
+           alt="Open grassy land with electricity poles and buildings nearby">
+      <div class="wrap hero-content">
+        <p class="hero-label">Land for sale · Ifo, Ogun State</p>
+        <h1 id="hero-title">2 acres for sale at Arugudu Olayemi Estate, Ifo, Ogun State</h1>
+        <p class="hero-sub">Buy one plot for ₦4,000,000 or all 12 plots for ₦36,000,000. Comes with survey plan, layout plan, family receipts and deed of agreement.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#book" data-track="book_inspection">Book Inspection</a>
+          <a class="btn btn--light" href="https://wa.me/2348136603589?text=Hello%20Larry%20Chain%20Global%20Properties%2C%20I%20saw%20the%20land%20at%20Arugudu%20Olayemi%20Estate%20online%20and%20I%20would%20like%20to%20book%20an%20inspection." target="_blank" rel="noopener" data-track="whatsapp_click">Chat on WhatsApp</a>
+        </div>
+        <p class="hero-call"><a href="tel:+2348136603589" data-track="phone_tap">Call 0813 660 3589</a></p>
       </div>
     </section>
 
-    <section id="facts" class="section" aria-label="Quick facts">
+    <section id="facts" class="facts" aria-label="Quick facts">
       <div class="wrap">
-        <p class="slot">2. Quick facts strip (phase 2)</p>
+        <dl class="sheet">
+          <div><dt>Location</dt><dd>Sango Ogba Ayo Ijoko, Ifo, Ogun State</dd></div>
+          <div><dt>Type</dt><dd>Land. 2 acres, 12 plots of 50/100</dd></div>
+          <div><dt>Price</dt><dd>From ₦4,000,000 per plot <small>Prices as at December 2026</small></dd></div>
+          <div><dt>Documents</dt><dd>Survey plan · Layout plan · Family receipts · Deed of agreement</dd></div>
+        </dl>
       </div>
     </section>
 

@@ -3,9 +3,12 @@ Image and video sources
 favicon.svg: drawn for this site (orange beacon square).
 
 Agent's videos, sent on WhatsApp on 19 December 2026 for this website.
-Keep the originals in ref/ (not committed to Git). NOT YET in the project folder:
-- VID-20261219-WA0008.mp4 -> video/land-walk-1.mp4, gallery-5.webp
-- VID-20261219-WA0009.mp4 -> video/land-walk-2.mp4, gallery-3.webp
-- VID-20261219-WA0010.mp4 -> video/land-walk-3.mp4, gallery-2.webp
-- VID-20261219-WA0011.mp4 -> video/road-to-land.mp4, gallery-4.webp
-- VID-20261219-WA0012.mp4 -> video/land-view.mp4, hero-1.webp, gallery-1.webp
+Originals are in ref/from-agent/ (not committed to Git), as named by WhatsApp:
+- "...2.21.29 PM.mp4"     (20s)  = VID-20261219-WA0008 -> video/land-walk-1.mp4, gallery-5.webp
+- "...2.21.28 PM (1).mp4" (46s)  = VID-20261219-WA0009 -> video/land-walk-2.mp4, gallery-3.webp
+- "...2.21.28 PM (3).mp4" (40s)  = VID-20261219-WA0010 -> video/land-walk-3.mp4, gallery-2.webp
+- "...2.21.28 PM.mp4"     (120s) = VID-20261219-WA0011 -> video/road-to-land.mp4, gallery-4.webp
+- "...2.21.28 PM (2).mp4" (90s)  = VID-20261219-WA0012 -> video/land-view.mp4, gallery-1.webp
+(Matched by length and shape.)
+
+hero-1.webp: still from VID-20261219-WA0012 at 0:01. Real footage, 1024x576.

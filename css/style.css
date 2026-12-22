@@ -141,7 +141,170 @@ a:hover { color: var(--accent-hover); }
 
 .skip-link:focus { transform: none; }
 
-/* 7. Build placeholders. Remove each .slot as its section is built. */
+/* 7. Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+  min-height: 64px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-height: 48px;
+  padding-block: 0.6rem;
+  font-family: var(--font-head);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.logo, .logo:hover { color: var(--ink); }
+.logo small { display: block; font-size: 0.65rem; letter-spacing: 0.42em; }
+.beacon { flex: none; width: 10px; height: 10px; margin-top: 0.2rem; background: var(--accent); }
+
+.menu-toggle {
+  display: none;
+  min-width: 72px;
+  min-height: 48px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: 600 1rem var(--font-body);
+  cursor: pointer;
+}
+
+.site-nav { width: 100%; padding-bottom: var(--space-2); }
+.site-nav ul { margin: 0 0 var(--space-2); padding: 0; list-style: none; }
+.site-nav li a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px dashed var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-nav li a:hover { color: var(--accent); }
+.site-nav .btn { width: 100%; }
+
+/* Without JavaScript the menu stays open; with it, the menu folds away. */
+@media (max-width: 999px) {
+  .js .menu-toggle { display: block; }
+  .js .site-nav { display: none; max-height: calc(100vh - 64px); overflow-y: auto; }
+  .js .site-nav.is-open { display: block; }
+  html:not(.js) .site-header { position: static; }
+}
+
+@media (min-width: 1000px) {
+  .site-nav { display: flex; align-items: center; gap: var(--space-3); width: auto; padding: 0; }
+  .site-nav ul { display: flex; gap: var(--space-3); margin: 0; }
+  .site-nav li a { border: 0; }
+  .site-nav .btn { width: auto; }
+}
+
+/* 8. Top section */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(640px, calc(100vh - 64px));
+  min-height: min(640px, calc(100svh - 64px));
+  background: var(--green);
+  color: #fff;
+  scroll-margin-top: var(--space-6);
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(14 38 27 / 0.94) 0%, rgb(14 38 27 / 0.74) 55%, rgb(14 38 27 / 0.3) 78%, rgb(14 38 27 / 0) 100%);
+}
+
+/* Wide screens: darken behind the text on the left and leave the land visible on the right. */
+@media (min-width: 900px) {
+  .hero::after {
+    background:
+      linear-gradient(to right, rgb(14 38 27 / 0.82) 0%, rgb(14 38 27 / 0.6) 50%, rgb(14 38 27 / 0) 80%),
+      linear-gradient(to top, rgb(14 38 27 / 0.75) 0%, rgb(14 38 27 / 0) 55%);
+  }
+}
+
+.hero-content { padding-block: var(--space-6) var(--space-6); }
+.hero-label {
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+.hero h1 { max-width: 18em; }
+.hero-sub { max-width: 36em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.hero-actions .btn { flex: 1 1 100%; }
+.hero-call { margin: var(--space-1) 0 0; text-align: center; }
+.hero-call a { display: inline-flex; align-items: center; min-height: 48px; color: #fff; font-weight: 600; }
+.hero :focus-visible { outline-color: #fff; }
+
+.btn--light { background: transparent; border-color: #fff; color: #fff; }
+.btn--light:hover { background: #fff; border-color: #fff; color: var(--ink); }
+
+@media (min-width: 600px) {
+  .hero-actions .btn { flex: 0 0 auto; }
+  .hero-call { display: none; }
+}
+
+/* 9. Quick facts: a "survey sheet" card overlapping the top section */
+.facts { position: relative; margin-top: calc(-1 * var(--space-4)); padding-bottom: var(--space-4); }
+
+.sheet {
+  display: grid;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(30 42 34 / 0.1);
+}
+
+.sheet div { padding-block: var(--space-2); border-top: 1px dashed var(--line); }
+.sheet div:first-child { border-top: 0; }
+.sheet dt { color: var(--muted); font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.sheet dd { margin: 0; font-weight: 600; line-height: 1.4; }
+.sheet small { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
+
+@media (min-width: 800px) {
+  .sheet { grid-template-columns: repeat(4, 1fr); column-gap: var(--space-3); padding-block: var(--space-2); }
+  .sheet div { border-top: 0; }
+}
+
+/* 10. Build placeholders. Remove each .slot as its section is built. */
 .slot {
   max-width: none;
   margin: 0;
