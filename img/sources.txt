@@ -1,0 +1,11 @@
+Image and video sources
+
+favicon.svg: drawn for this site (orange beacon square).
+
+Agent's videos, sent on WhatsApp on 19 December 2026 for this website.
+Keep the originals in ref/ (not committed to Git). NOT YET in the project folder:
+- VID-20261219-WA0008.mp4 -> video/land-walk-1.mp4, gallery-5.webp
+- VID-20261219-WA0009.mp4 -> video/land-walk-2.mp4, gallery-3.webp
+- VID-20261219-WA0010.mp4 -> video/land-walk-3.mp4, gallery-2.webp
+- VID-20261219-WA0011.mp4 -> video/road-to-land.mp4, gallery-4.webp
+- VID-20261219-WA0012.mp4 -> video/land-view.mp4, hero-1.webp, gallery-1.webp
