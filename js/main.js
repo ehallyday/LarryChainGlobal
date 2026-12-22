@@ -48,7 +48,8 @@ document.addEventListener('click', function (event) {
     box.appendChild(button);
 
     button.addEventListener('click', function () {
-      video.play();
+      var started = video.play();
+      if (started) started.catch(function () {}); /* interrupted by another video */
       video.focus();
     });
 
@@ -65,13 +66,15 @@ document.addEventListener('click', function (event) {
 })();
 
 /* Photo lightbox. If the library does not load, each photo still opens as a normal link. */
-if (window.GLightbox) {
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.GLightbox) return;
+
   var options = { selector: '.glightbox', loop: true };
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     options.openEffect = options.closeEffect = options.slideEffect = 'none';
   }
   window.GLightbox(options);
-}
+});
 
 /* Inspection form: check the fields, then open WhatsApp with the request filled in. */
 (function () {
@@ -154,4 +157,20 @@ if (window.GLightbox) {
     });
   }, { rootMargin: '300px 300px' });
   videos.forEach(function (video) { observer.observe(video); });
+})();
+
+/* Underline the menu link for the section on screen. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var links = document.querySelectorAll('.site-nav li a');
+  function mark(id) {
+    links.forEach(function (link) {
+      if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) { if (entry.isIntersecting) mark(entry.target.id); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main > section').forEach(function (section) { observer.observe(section); });
 })();

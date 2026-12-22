@@ -68,46 +68,44 @@ Copy for every section is in content.md under the matching heading.
 Keep a floating WhatsApp button (and a Call button on mobile) on every screen from the end of the top section onward.
 
 ## 5. Look and feel
-<!--
-DESIGN SLOT. TODO-CONFIRM: check the "Look" column in ../demos-tracker.md and change anything below that is
-too close to a demo already listed there. No logo or signage sent, so colours are chosen, not sampled.
--->
-- **Concept:** "Survey plan." Calm cream paper, deep forest-green panels and a small beacon-orange accent, like a land survey drawing. Thin dashed boundary lines and small square "beacon" marks tie the page to land buying. Clear, solid and honest, not flashy.
-- Accent colour is for actions and key highlights only (buttons, links, icons, small marks). Never use it for large fills. Check contrast on button text.
-- Style words: calm, grounded, plain, trustworthy, outdoors
+<!-- Design v2, 22 December 2026. Direction from a reference screenshot the site builder liked (inspiration only, not a copy).
+     The first design ("Survey plan") is kept in Git tag design-v1 and in the "OLD DESIGN backup" folder. -->
+- **Concept:** "Solid ground." Confident and editorial: white space, very dark green, a bright lime highlight, big tight headlines and pill buttons. The agent's real footage carries the page.
+- Lime is only for highlights on dark backgrounds and for solid blocks with dark text. Never lime text on white.
+- Green is the action colour (buttons). Check contrast on all text.
+- Style words: bold, clean, fresh, assured, spacious
+- Keep the small square "beacon" mark from the logo as our own detail.
 - Always write the area as **"Sango Ogba Ayo Ijoko, Ifo, Ogun State"** and the estate as **"Arugudu Olayemi Estate"**.
 
-### Design tokens (chosen, not sampled)
+### Design tokens
 ```
---bg:        #F7F4EC   /* cream paper, page background */
---surface:   #FFFFFF   /* cards, form */
---ink:       #1E2A22   /* main text */
---muted:     #55605A   /* secondary text */
---green:     #1F4D36   /* deep panels: trust section, footer */
---green-ink: #F2EFE6   /* text on green panels */
---accent:    #B34E16   /* buttons, links, beacon marks (white text passes AA) */
---accent-hover: #963F10
---line:      #D9D1BE   /* borders, dashed boundary lines */
---placeholder: #6B6B6B /* "Sample, confirm with agent" tags */
---radius:    6px
---space:     8px scale (8, 16, 24, 32, 48, 64)
---maxw:      1120px
+--bg:     #FFFFFF
+--soft:   #F3F6F1   /* alternate sections */
+--ink:    #0F1F18
+--muted:  #54625B
+--deep:   #04231A   /* dark sections, header button */
+--green:  #037D32   /* primary buttons (white text passes AA) */
+--lime:   #8FE813   /* highlights and blocks */
+--line:   #E1E7DF
+--radius: 16px (cards), pill for buttons
+--maxw:   1200px
 ```
 
 ### Fonts (Google Fonts, free)
-- Headings: **Archivo** (700, 800)
-- Body: **Source Sans 3** (400, 600)
+- Headings: **Inter Tight** (600)
+- Body: **Inter** (400, 600)
 
 ### Logo
-No logo yet. Use a simple text lockup: "LARRY CHAIN GLOBAL" in Archivo 800, with "PROPERTIES" small and spaced underneath, and a small orange square beacon mark before it.
-[TODO] Replace with the agent's own logo file when he sends it. Favicon: the orange square beacon mark.
+No logo yet. Text lockup "LARRY CHAIN GLOBAL" with "PROPERTIES" spaced underneath and a small green square beacon.
+[TODO] Replace with the agent's own logo file when he sends it.
 
-### Signature choices for this page
-- **Top section (hero):** full-width still from the land video (VID-20261219-WA0012, open grassy land) with a dark green gradient at the bottom; headline bottom-left. The quick-facts strip sits on a white "survey sheet" card that overlaps the bottom edge of the hero.
-- **Gallery:** video first. A swipeable row of the 5 videos as poster-frame cards with a play icon and a short label (tap to play, `preload="none"`, no autoplay). Below it, a simple 3-column grid of still frames (2 columns on phone) that opens in a lightbox.
-- **Unit cards:** two cards side by side, "Single plot" (₦4,000,000) first and "Whole 2 acres" (₦36,000,000) second, styled like plot tags with a dashed border and a beacon mark in the corner.
-- **Headline style:** sentence case, Archivo 800, short, tight line height.
-- **Section dividers:** a thin dashed boundary line with a small orange square beacon in the middle.
+### Signature choices
+- **Header:** white; small spaced capital links with an underline on the current section; dark pill "Book Inspection" button with an arrow.
+- **Top section:** full-width real still, dark green fade from the left (from the bottom on phones, with the photo clear above the text); lime eyebrow; estate name in lime inside the headline; green pill button plus an underlined WhatsApp link.
+- **Quick facts:** solid lime block overlapping the bottom of the top section.
+- **Section headings:** small capital label, then a large heading.
+- **Rhythm:** white, soft and deep-green sections alternate. Videos and trust sit on deep green.
+- **Price cards:** rounded cards, one light and one deep green.
 
 ## 6. Writing rules
 - Plain, simple English. Short sentences. No big words.
